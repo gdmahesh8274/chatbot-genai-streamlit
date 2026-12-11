@@ -19,8 +19,8 @@ st.markdown("""
 <style>
 
 .boss-title {
-    font-size: 70px;
-    font-weight: 900;
+    font-size: 50px;
+    font-weight: 600;
     color: #FFD700;
     text-align: center;
     letter-spacing: 10px;
