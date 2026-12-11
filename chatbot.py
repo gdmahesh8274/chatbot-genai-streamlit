@@ -9,29 +9,44 @@ load_dotenv()
 
 # Page configuration
 st.set_page_config(
-    page_title="BOSSBOT",
+    page_title="BOSS BOT",
     layout="centered",
     initial_sidebar_state="expanded",
 )
 
 # Custom UI styling
+# Custom UI styling
 st.markdown("""
 <style>
 
 .boss-title {
-    font-size: 50px;
-    font-weight: 900;
-    color: #FFD700;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 55px;
+    font-weight: 700;
     text-align: center;
     letter-spacing: 7px;
+
+    background: linear-gradient(
+        180deg,
+        #777777 0%,
+        #252525 35%,
+        #050505 60%,
+        #333333 100%
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.5px #888888;
+
+    filter: drop-shadow(2px 3px 2px #777777);
 }
 
 .boss-caption {
     text-align: center;
-    font-size: 16px;
+    font-size: 15px;
     font-style: italic;
-    color: #AAAAAA;
-    margin-bottom: 35px;
+    color: #999999;
+    margin-bottom: 30px;
 }
 
 .stButton > button {
@@ -41,6 +56,27 @@ st.markdown("""
 
 </style>
 """, unsafe_allow_html=True)
+
+
+# BOSS branding
+col1, col2 = st.columns([1, 3], vertical_alignment="center")
+
+with col1:
+    st.image("assets/boss.webp", width=90)
+
+with col2:
+    st.markdown(
+        '<div class="boss-title">BOSS</div>',
+        unsafe_allow_html=True
+    )
+
+st.markdown(
+    '<div class="boss-caption">'
+    'In honor of my Lord Mahesh, I exist to serve you '
+    'with wisdom, wit and loyalty.'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 
 # Branding
@@ -60,8 +96,8 @@ st.markdown(
 
 # Welcome messages
 greetings = [
-    "Cheppu raa p**! Beep.",
-    "Ask me?",
+    "Cheppandi Guruv Garu!.",
+    "emina adugu bro?",
     "clarification your Dout.",
     "BOSS vachadu. Ika doubts ki interval!",
     "Quetion enti bro!",
@@ -355,11 +391,17 @@ if user_prompt:
     })
 
     # Display user message
-    with st.chat_message("user"):
-        st.markdown(user_prompt)
+    avatar = (
+    "assets/boss.webp"
+    if message["role"] == "assistant"
+    else None
+)
+
+with st.chat_message(message["role"], avatar=avatar):
+    st.markdown(message["content"])
 
     # Generate assistant response
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar="assets/boss.webp"):
 
         try:
 
