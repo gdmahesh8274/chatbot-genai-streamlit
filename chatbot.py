@@ -84,7 +84,7 @@ greetings = [
     "emina adugu bro?",
     "Ask your Dout.",
     "BOSS vachadu. Ika doubts ki interval!",
-    "Quetion enti bro!",
+    "Question enti bro!",
 ]
 
 
