@@ -81,9 +81,6 @@ st.markdown(
 # Welcome messages
 greetings = [
     "Cheppandi Guruv Garu!.",
-    "emina adugu bro?",
-    "Ask your Dout.",
-    "BOSS vachadu. Ika doubts ki interval!",
     "Question enti bro!",
 ]
 
