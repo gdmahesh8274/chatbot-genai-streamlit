@@ -72,7 +72,7 @@ with col2:
 st.markdown(
     '<div class="boss-caption">'
     'In honor of my Lord Mahesh, I exist to serve you '
-    'with wisdom, with and loyalty.'
+    'with wisdom, and loyalty.'
     '</div>',
     unsafe_allow_html=True
 )
