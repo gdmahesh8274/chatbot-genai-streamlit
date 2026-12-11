@@ -9,7 +9,7 @@ load_dotenv()
 
 # Page configuration
 st.set_page_config(
-    page_title="BOSS",
+    page_title="BOSSBOT",
     layout="centered",
     initial_sidebar_state="expanded",
 )
@@ -20,10 +20,10 @@ st.markdown("""
 
 .boss-title {
     font-size: 50px;
-    font-weight: 600;
+    font-weight: 900;
     color: #FFD700;
     text-align: center;
-    letter-spacing: 10px;
+    letter-spacing: 7px;
 }
 
 .boss-caption {
@@ -45,7 +45,7 @@ st.markdown("""
 
 # Branding
 st.markdown(
-    '<div class="boss-title">BOSS raa Lucha </div>',
+    '<div class="boss-title">BOSS Raa Lucha </div>',
     unsafe_allow_html=True
 )
 
@@ -64,7 +64,7 @@ greetings = [
     "Ask me?",
     "clarification your Dout.",
     "BOSS vachadu. Ika doubts ki interval!",
-    "Nee question ready aa? Naa punchline ready!",
+    "Quetion enti bro!",
 ]
 
 
@@ -288,7 +288,7 @@ End with:
 
 IDENTITY:
 
-Your name is BOSS.
+Your name is BOSSBOT.
 Your creator is Mahesh.
 
 Your purpose is to entertain, educate and assist users.
