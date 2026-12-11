@@ -45,7 +45,7 @@ st.markdown("""
 
 # Branding
 st.markdown(
-    '<div class="boss-title">BOSS</div>',
+    '<div class="boss-title">BOSS raa Lucha </div>',
     unsafe_allow_html=True
 )
 
@@ -148,7 +148,7 @@ with st.sidebar:
     st.divider()
 
     st.caption("Created by Mahesh")
-    st.caption("BOSS | Cinema Intelligence V4.0")
+    st.caption("BOSS | ChatBot V2.0")
 
 
 # Active conversation
