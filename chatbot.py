@@ -61,7 +61,7 @@ st.markdown("""
 col1, col2 = st.columns([1, 3], vertical_alignment="center")
 
 with col1:
-    st.image("assets/boss.webp", width=90)
+    st.image("assets/boss.png", width=90)
 
 with col2:
     st.markdown(
@@ -352,7 +352,7 @@ if not history:
 for message in history:
 
     avatar = (
-        "assets/boss.webp"
+        "assets/boss.png"
         if message["role"] == "assistant"
         else None
     )
@@ -385,7 +385,7 @@ if user_prompt:
         st.markdown(user_prompt)
 
     # Generate assistant response
-    with st.chat_message("assistant", avatar="assets/boss.webp"):
+    with st.chat_message("assistant", avatar="assets/boss.png"):
 
         try:
 
