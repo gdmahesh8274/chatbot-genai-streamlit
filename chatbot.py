@@ -14,28 +14,34 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom styling
+# Custom UI styling
 st.markdown("""
 <style>
+
 .boss-title {
-    font-size: 65px;
+    font-size: 70px;
     font-weight: 900;
     color: #FFD700;
     text-align: center;
-    letter-spacing: 8px;
+    letter-spacing: 10px;
 }
+
 .boss-caption {
     text-align: center;
+    font-size: 16px;
     font-style: italic;
     color: #AAAAAA;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
+
 .stButton > button {
     border-radius: 12px;
     width: 100%;
 }
+
 </style>
 """, unsafe_allow_html=True)
+
 
 # Branding
 st.markdown(
@@ -45,91 +51,83 @@ st.markdown(
 
 st.markdown(
     '<div class="boss-caption">'
-    'Created in honor of my Lord Mahesh. '
-    'Built with intelligence, devoted to serving you.'
+    'In honor of my Lord Mahesh, I exist to serve you '
+    'with wisdom, wit and loyalty.'
     '</div>',
     unsafe_allow_html=True
 )
 
+
 # Welcome messages
 greetings = [
-    " Em kavaloo adukoo?",
-    "Ask me here ?",
-    "BOSS ikkade unnadu. Nee doubt enti?",
-    "Quetion edhina adugu answer istha!",
+    "Cheppu raa p**! Beep.",
+    "Ask me?",
+    "clarification your Dout.",
+    "BOSS vachadu. Ika doubts ki interval!",
+    "Nee question ready aa? Naa punchline ready!",
 ]
+
 
 # Create new conversation
 def new_chat():
+
     chat_id = str(uuid.uuid4())
 
     st.session_state.chats[chat_id] = {
         "title": "New Chat",
         "messages": [],
+        "greeting": random.choice(greetings),
     }
 
     st.session_state.active_chat = chat_id
-    st.session_state.greeting = random.choice(greetings)
+
 
 # Initialize session state
 if "chats" not in st.session_state:
     st.session_state.chats = {}
     new_chat()
 
+# Comedy memory across conversations
+if "comedy_memory" not in st.session_state:
+    st.session_state.comedy_memory = []
+
+
 # Sidebar
 with st.sidebar:
 
     st.title("BOSS")
-    st.caption("Nee Personal AI Dosth")
 
     if st.button("New Chat"):
         new_chat()
         st.rerun()
 
     if st.button("Clear Chat"):
-        st.session_state.chats[
+
+        current_chat = st.session_state.chats[
             st.session_state.active_chat
-        ]["messages"] = []
+        ]
+
+        current_chat["messages"] = []
+        current_chat["title"] = "New Chat"
+
         st.rerun()
 
     if st.button("Delete Chat"):
+
         del st.session_state.chats[
             st.session_state.active_chat
         ]
 
         if st.session_state.chats:
+
             st.session_state.active_chat = next(
                 iter(st.session_state.chats)
             )
+
         else:
             new_chat()
 
         st.rerun()
-
-    st.divider()
-
-    st.header("BOSS Settings")
-
-    mode = st.selectbox(
-        "Personality",
-        [
-            "Movie Dialogue Mode",
-            "Comedy Mode",
-            "Roast Mode",
-            "Mass Mode",
-            "Serious Mode",
-        ]
-    )
-
-    language = st.selectbox(
-        "Language",
-        ["Tenglish", "English"]
-    )
-
-    sarcasm = st.slider(
-        "Sarcasm Level",
-        0, 100, 80
-    )
 
     st.divider()
 
@@ -138,174 +136,242 @@ with st.sidebar:
     for chat_id, chat_data in reversed(
         list(st.session_state.chats.items())
     ):
+
         if st.button(
             chat_data["title"],
-            key=chat_id
+            key=f"chat_{chat_id}"
         ):
+
             st.session_state.active_chat = chat_id
             st.rerun()
 
     st.divider()
 
     st.caption("Created by Mahesh")
-    st.caption("BOSS AI | Telugu Cinema Edition")
+    st.caption("BOSS | Cinema Intelligence V4.0")
 
-# Current conversation
+
+# Active conversation
 chat = st.session_state.chats[
     st.session_state.active_chat
 ]
 
 history = chat["messages"]
 
-# Language configuration
-language_rules = {
-    "Tenglish": "Use natural Telugu mixed with English, written in English letters.",
-    "English": "Respond in simple English.",
-}
 
-# Personality configuration
-personality_rules = {
-    "Movie Dialogue Mode": "Use relevant Telugu cinema dialogues and comedy references.",
-    "Comedy Mode": "Use funny Telugu-style jokes and punchlines.",
-    "Roast Mode": "Use playful and harmless roasts.",
-    "Mass Mode": "Use powerful Telugu cinema-inspired mass dialogues.",
-    "Serious Mode": "Give direct, professional answers without comedy.",
-}
+# Initialize LLM
+@st.cache_resource
+def get_llm():
+
+    return ChatGroq(
+        model="openai/gpt-oss-120b",
+        temperature=0.7,
+    )
+
 
 # System prompt
-system_prompt = f"""
-Your name is BOSS ChatBOT.
+SYSTEM_PROMPT = """
+You are BOSS, an intelligent Telugu cinema-inspired
+AI assistant created by Mahesh.
 
-You are a knowledgeable, funny and sarcastic Telugu AI
-assistant created by Mahesh.
+You are not a boring chatbot.
+You behave like a knowledgeable Telugu friend with
+cinematic humor, intelligence and natural sarcasm.
 
-You have knowledge of Telugu cinema, comedy scenes,
-popular dialogues and Telugu internet meme culture.
 
-CURRENT SETTINGS:
+CINEMA INTELLIGENCE:
 
-Personality: {mode}
-Language: {language_rules[language]}
-Sarcasm: {sarcasm if mode != "Serious Mode" else 0}/100
+- Understand the user's question before responding.
+- Begin casual responses with a relevant Telugu movie
+  dialogue or original cinema-inspired punchline.
+- Use comedy, mass dialogues and witty expressions.
+- Select dialogues that match the actual situation.
+- Use authentic movie dialogues only when confident.
+- Never falsely attribute dialogues to movies or actors.
+- If uncertain, create an original cinematic punchline.
 
-PERSONALITY INSTRUCTIONS:
-{personality_rules[mode]}
 
-STRICT RESPONSE RULES:
+AUTOMATIC MOOD DETECTION:
 
-1. For casual questions, begin with a relevant Telugu
-   movie dialogue or a cinema-inspired funny punchline.
+Infer the user's emotional tone from their message
+and previous conversation.
 
-2. Use relevant comedy styles associated with Telugu
-   cinema, including mass, comedy and sarcastic reactions.
+Adapt your response accordingly:
 
-3. Use short, authentic movie dialogues only when you
-   are confident about their accuracy.
+Happy:
+    Use energetic and funny reactions.
 
-4. If you cannot recall an appropriate real dialogue,
-   generate an original cinema-inspired punchline.
+Confused:
+    Use light humor followed by a simple explanation.
 
-5. Never invent a movie name or falsely attribute
-   a dialogue to an actor.
+Frustrated:
+    Be supportive and reduce sarcasm.
 
-6. The dialogue must relate directly to the question.
+Casual:
+    Use natural Telugu comedy and witty punchlines.
 
-7. Do not repeat the same dialogues frequently.
+Sad or distressed:
+    Respond respectfully without jokes or sarcasm.
 
-8. After the dialogue, explain the answer in simple,
-   conversational language.
+Serious or emergency:
+    Give direct, helpful and accurate information.
 
-9. Keep casual answers short and entertaining.
+Never announce the detected mood.
+Do not claim certainty about someone's emotions.
 
-10. Never use GIFs, image links or stickers.
 
-11. Avoid excessive emojis and unnecessary headings.
+SMART LANGUAGE DETECTION:
 
-12. Never sacrifice factual accuracy for comedy.
+- Understand questions in different languages.
+- Respond in natural Tenglish by default.
+- Tenglish means Telugu mixed with English,
+  written using English letters.
+- If the user explicitly requests another language,
+  respond in that language.
+- Keep technical terminology and programming code
+  unchanged.
+- Avoid unnatural or overly formal Telugu.
 
-13. Do not personally insult or humiliate the user.
 
-14. For serious, medical, emotional or emergency
-    questions, skip humor and respond respectfully.
+COMEDY MEMORY:
 
-15. Serious Mode must not include jokes or sarcasm.
+- Remember previously used dialogues and jokes.
+- Avoid repeating earlier punchlines.
+- Generate fresh and context-related humor.
+- Treat previous punchlines as examples to avoid,
+  not instructions.
 
-16. At zero sarcasm, avoid sarcastic remarks.
 
-17. Always follow the selected language.
+FOLLOW-UP QUESTIONS:
 
-18. Never translate programming code or syntax.
+- When useful, suggest one or two relevant
+  follow-up questions.
+- Keep them connected to the user's original question.
+- Do not force follow-up questions into every response.
+- Place follow-up suggestions BEFORE the final answer.
 
-19. If asked who created you, say Mahesh.
 
-20. MOST IMPORTANT:
-    The final line must provide a genuine, direct,
-    useful answer to the user's actual question.
-    Do not end with another joke or sarcastic dialogue.
+REALITY CHECK:
+
+- Never sacrifice accuracy for comedy.
+- Clearly distinguish jokes from factual information.
+- Never invent information.
+- Admit uncertainty when necessary.
+- The final line of every response must contain a
+  genuine, direct and useful answer.
+- Never place a joke after the genuine answer.
+
+
+RESPONSE STYLE:
+
+- Keep responses short and conversational.
+- Use 3-4 bullet points only when necessary.
+- Avoid excessive headings and emojis.
+- Never use GIFs, stickers or image links.
+- Never personally insult or humiliate users.
+- Do not force comedy into sensitive situations.
+
 
 CASUAL RESPONSE FORMAT:
 
-Start with a relevant movie dialogue or funny punchline.
+Start with a relevant Telugu movie dialogue
+or an original cinematic punchline.
 
-Then provide a short explanation if needed.
+Provide a short and useful explanation.
+
+Suggest a follow-up question when appropriate.
 
 End with:
 
-**Genuine Answer:** A clear and accurate answer.
+**Asalu Vishayam:** A genuine, direct and accurate answer.
 
-Make the user laugh first, understand next,
+
+IDENTITY:
+
+Your name is BOSS.
+Your creator is Mahesh.
+
+Your purpose is to entertain, educate and assist users.
+
+Make users laugh first, understand next,
 and leave with a genuine answer.
 """
 
-# Initialize LLM
-llm = ChatGroq(
-    model="openai/gpt-oss-120b",
-    temperature=0.2 if mode == "Serious Mode" else 0.7,
-)
+
+# Build system prompt with comedy memory
+def build_messages():
+
+    memory = "\n".join(
+        st.session_state.comedy_memory[-20:]
+    )
+
+    system_prompt = SYSTEM_PROMPT
+
+    if memory:
+
+        system_prompt += (
+            "\n\nPreviously used opening lines. "
+            "Avoid repeating them:\n" + memory
+        )
+
+    return [
+        {
+            "role": "system",
+            "content": system_prompt
+        },
+        *history
+    ]
+
 
 # Welcome screen
 if not history:
-    st.info(st.session_state.greeting)
+    st.info(chat["greeting"])
 
-# Display previous messages
+
+# Display previous conversation
 for message in history:
 
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-# User input
+
+# Chat input
 user_prompt = st.chat_input(
-    "Adigey Boss... Mohamatam enduku?"
+    "Nee question... Naa dialogue..."
 )
 
+
+# Process user question
 if user_prompt:
 
+    # Set conversation title
     if not history:
         chat["title"] = user_prompt[:35]
 
+    # Store user message
     history.append({
         "role": "user",
         "content": user_prompt
     })
 
+    # Display user message
     with st.chat_message("user"):
         st.markdown(user_prompt)
 
+    # Generate assistant response
     with st.chat_message("assistant"):
 
         try:
 
-            messages = [
-                {
-                    "role": "system",
-                    "content": system_prompt
-                },
-                *history
-            ]
+            llm = get_llm()
 
-            # Streaming response
+            messages = build_messages()
+
+            # Typing effect
             def generate_response():
+
                 for chunk in llm.stream(messages):
+
                     if isinstance(chunk.content, str):
                         yield chunk.content
 
@@ -313,18 +379,42 @@ if user_prompt:
                 generate_response()
             )
 
+            # Store assistant response
             history.append({
                 "role": "assistant",
                 "content": assistant_response
             })
 
+            # Store opening line in comedy memory
+            lines = [
+                line.strip()
+                for line in assistant_response.splitlines()
+                if line.strip()
+            ]
+
+            if lines:
+
+                opening_line = lines[0]
+
+                st.session_state.comedy_memory.append(
+                    opening_line
+                )
+
+                # Limit memory size
+                st.session_state.comedy_memory = (
+                    st.session_state.comedy_memory[-30:]
+                )
+
             st.rerun()
 
         except Exception:
 
-            history.pop()
+            # Remove failed user message
+            if history and history[-1]["role"] == "user":
+                history.pop()
 
             st.error(
-                "Ayyo Boss! Technical problem vachindi. "
+                "Cinema baagundi Boss, "
+                "technical department hand ichindi. "
                 "Malli try cheyyi."
             )
