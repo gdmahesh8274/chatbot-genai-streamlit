@@ -72,7 +72,7 @@ with col2:
 st.markdown(
     '<div class="boss-caption">'
     'In honor of my Lord Mahesh, I exist to serve you '
-    'with wisdom, wit and loyalty.'
+    'with wisdom, with and loyalty.'
     '</div>',
     unsafe_allow_html=True
 )
@@ -82,7 +82,7 @@ st.markdown(
 greetings = [
     "Cheppandi Guruv Garu!.",
     "emina adugu bro?",
-    "clarification your Dout.",
+    "Ask your Dout.",
     "BOSS vachadu. Ika doubts ki interval!",
     "Quetion enti bro!",
 ]
