@@ -15,7 +15,6 @@ st.set_page_config(
 )
 
 # Custom UI styling
-# Custom UI styling
 st.markdown("""
 <style>
 
@@ -69,21 +68,6 @@ with col2:
         '<div class="boss-title">BOSS</div>',
         unsafe_allow_html=True
     )
-
-st.markdown(
-    '<div class="boss-caption">'
-    'In honor of my Lord Mahesh, I exist to serve you '
-    'with wisdom, wit and loyalty.'
-    '</div>',
-    unsafe_allow_html=True
-)
-
-
-# Branding
-st.markdown(
-    '<div class="boss-title">BOSS Raa Lucha </div>',
-    unsafe_allow_html=True
-)
 
 st.markdown(
     '<div class="boss-caption">'
@@ -367,7 +351,13 @@ if not history:
 # Display previous conversation
 for message in history:
 
-    with st.chat_message(message["role"]):
+    avatar = (
+        "assets/boss.webp"
+        if message["role"] == "assistant"
+        else None
+    )
+
+    with st.chat_message(message["role"], avatar=avatar):
         st.markdown(message["content"])
 
 
@@ -391,14 +381,8 @@ if user_prompt:
     })
 
     # Display user message
-    avatar = (
-    "assets/boss.webp"
-    if message["role"] == "assistant"
-    else None
-)
-
-with st.chat_message(message["role"], avatar=avatar):
-    st.markdown(message["content"])
+    with st.chat_message("user"):
+        st.markdown(user_prompt)
 
     # Generate assistant response
     with st.chat_message("assistant", avatar="assets/boss.webp"):
